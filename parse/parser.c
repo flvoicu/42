@@ -10,9 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-
-#include "minishell.h"
-#include "get_next_line.h"
+#include "../minishell.h"
 
 t_command *create_struct(void)
 {
@@ -37,7 +35,7 @@ t_command *get_command(char *str,int init,int final,char **env)
     char *value;
     t_command *cmd;
 
-    if (str[final-1] == '\n')
+    if (str[final] == '\0')
         final--;
     cmd = create_struct();
     if (!cmd)
@@ -57,8 +55,8 @@ t_command *parser(char **env)
     t_command *prev_cmd;
     t_command *next_cmd;
 
-    str  = get_next_line(0);
-    if (str[0] == '\n')
+    str = readline("");
+    if (str[0] == '\0')
         return (0);
     cmd = NULL;
     prev_cmd = NULL;

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 void ft_pwd(char **env,t_command *cmd)
 {
@@ -22,7 +22,7 @@ void ft_pwd(char **env,t_command *cmd)
         write(1,"pwd: too many arguments",23);
 		return ;
 	}
-    value = get_value_env("PWD=",env);
+   //9////////// value = get_value_env("PWD=", env);
     pos = 0;
     while (value[pos])
     {

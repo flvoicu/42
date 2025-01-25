@@ -9,7 +9,8 @@
 /*   Updated: 2023/02/12 19:29:46 by aibanez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include <stdlib.h>
+
+#include "../minishell.h"
 
 static char	**just_for_free(char **array, int j)
 {

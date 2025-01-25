@@ -20,13 +20,14 @@ SRC =	./utils/ft_split.c\
 		./built-ins/ft_cd.c\
 		./built-ins/ft_echo.c\
 		./built-ins/ft_env.c\
-		./built-ins/ft_pwd 2.c\
+		./built-ins/ft_exit.c\
 		./built-ins/ft_pwd.c\
 		./built-ins/ft_unset.c\
 \
 		./parse/analizador_sintactico.c\
 		./parse/parser.c\
-		./parser/tokenizador.c\
+		./parse/tokenizador.c\
+		./parse/change_env.c\
 \
 		./exec/check_path.c\
 		./exec/command_exec.c\

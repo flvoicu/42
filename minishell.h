@@ -19,7 +19,6 @@
 # include <errno.h>
 # include <fcntl.h>
 # include <stdlib.h>
-# include "get_next_line.h"
 # include <readline/readline.h>
 #include <sys/wait.h>
 #include <sys/stat.h>

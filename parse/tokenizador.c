@@ -10,19 +10,19 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 int pass_space(char *str, int *pos)
 {
     while (str[*pos])
     {
-        if (str[*pos] != ' ' && str[*pos] != '\n')
+        if (str[*pos] != ' ')
         {
             return (*pos);
         }
         (*pos)++;
     }
-    return (0);
+    return (*pos);
 }
 
 int especial_lend(char *str,int pos, int final)

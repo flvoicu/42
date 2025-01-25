@@ -10,7 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
+
 void ft_unset(t_command *cmd,char **env)
 {
     int pos1;

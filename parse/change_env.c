@@ -9,7 +9,7 @@
 /*   Updated: 2025/01/25 11:38:49 by aibanez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include "minishell.h"
+#include "../minishell.h"
 
 void change_value(char *value, char *env_value, int lend,char *new_value)
 {
