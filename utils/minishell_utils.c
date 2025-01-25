@@ -1,4 +1,6 @@
-#include "../minishell.h"
+
+
+#include "minishell.h"
 
 char	*ft_strjoin2(char const *s1, char const *s2)
 {

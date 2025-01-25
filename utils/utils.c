@@ -6,11 +6,11 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/15 18:41:33 by flvoicu           #+#    #+#             */
-/*   Updated: 2025/01/25 14:56:14 by flvoicu          ###   ########.fr       */
+/*   Updated: 2024/06/10 20:27:36 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "minishell.h"
 
 int	ft_com_len(t_command *comm)
 {

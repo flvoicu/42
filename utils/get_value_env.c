@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   get_value_env.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
+/*   By: aibanez- <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 16:37:27 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/01/25 14:54:37 by flvoicu          ###   ########.fr       */
+/*   Updated: 2024/06/05 16:37:30 by aibanez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "minishell.h"
 
 int find_char(char *str,char c)
 {

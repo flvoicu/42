@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
+/*   By: aibanez- <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 14:26:07 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/01/25 15:33:52 by flvoicu          ###   ########.fr       */
+/*   Updated: 2024/06/05 14:26:09 by aibanez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
 size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize)
 {
 	size_t	cont;
@@ -55,27 +54,34 @@ void pritn_struct(t_command *comm)
     print_list(comm ->out_file);
     
 }
-int main(int argc, char **argv,char  **envp)
+int main (int argc, char **argv,char  **envp)
 {
     int pos;
     t_minishell mini;
 
     pos = 0;
     mini.env = cp_env(envp);
-    while (pos < 5)
-    {
+    //while (1)
+    //{
         write(1,"minishell % ",13);
-        mini.cmd = parser();
-        if ( mini.cmd)
+        mini.cmd = parser(mini.env);
+        pritn_struct(mini.cmd);
+        /*if ( mini.cmd)
         {
-            pipex(&mini);
-            if (mini.cmd && !ft_strcmp(mini.cmd  -> command, "cd"))
-                ft_cd(mini.cmd,mini.env);
-            if (mini.cmd && !ft_strcmp(mini.cmd -> command, "env"))
+            //printf("%p\n",mini.cmd -> next);
+            */if (mini.cmd && !ft_strcmp(mini.cmd  -> command, "cd"))
+                ft_cd(mini.cmd,mini.env);/*
+            else if (mini.cmd && !ft_strcmp(mini.cmd -> command, "env"))
                 ft_env(mini.env);
-            if (mini.cmd && !ft_strcmp(mini.cmd -> command,"unset"))
+            else if (mini.cmd && !ft_strcmp(mini.cmd -> command,"unset"))
                 ft_unset(mini.cmd,mini.env);
-        }
-        pos++;
-    }
+            else if (mini.cmd && !ft_strcmp(mini.cmd -> command,"exit"))
+                ft_exit(&mini,1);
+            else
+                pipex(&mini);
+        }*/
+        //ft_exit(&mini,-1);
+        //pos++;
+    //}
+    ft_exit(&mini,1);
 }

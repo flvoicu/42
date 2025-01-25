@@ -6,11 +6,11 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/06 18:35:19 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/01/25 14:54:30 by flvoicu          ###   ########.fr       */
+/*   Updated: 2024/06/10 20:20:03 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "minishell.h"
 
 void ft_pwd(char **env,t_command *cmd)
 {

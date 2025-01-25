@@ -6,11 +6,11 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/28 20:34:04 by flvoicu           #+#    #+#             */
-/*   Updated: 2025/01/25 14:54:40 by flvoicu          ###   ########.fr       */
+/*   Updated: 2024/06/10 20:14:55 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "minishell.h"
 
 static int	ft_strchr2(char *s, int c)
 {

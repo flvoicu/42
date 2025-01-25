@@ -6,15 +6,20 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/30 21:03:18 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/01/25 15:27:47 by flvoicu          ###   ########.fr       */
+/*   Updated: 2024/06/10 20:25:15 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "minishell.h"
 
 int ft_error(t_token * tocken)
 {
     ft_putstr_fd("Error near to: ",1);
+    if (tocken == NULL)
+    {
+        write(1,"'\\n'\n",6);
+        return (0);
+    }
     ft_putstr_fd(tocken -> value,1);
     ft_putstr_fd("\n",1);
     return (0);
@@ -38,7 +43,7 @@ void ft_lstadd_back(t_token **lst, t_token *new,int flag)
     tok = malloc(sizeof(t_token));
     if (!tok)
         return;
-    tok -> value = new -> value;
+    tok -> value = ft_strjoin2(new->value,"");
     tok -> type = flag;
     if (!lst || !new)
         return;
@@ -55,13 +60,13 @@ void ft_lstadd_back(t_token **lst, t_token *new,int flag)
 
 int check_value(t_token *tocken,t_command *cmd, int flag)
 {
-    if (tocken == NULL && flag == 0)
+    if (tocken == NULL && (flag == 0 || flag == -1))
         return (1);
     else if (tocken == NULL && flag != 0)
         return (ft_error(tocken));
     else if (tocken -> type == 5 && flag == 1)
     {
-        cmd -> command = tocken -> value;
+        cmd -> command = ft_strjoin2(tocken -> value, "");
         return(check_value(tocken -> next,cmd,0));
     }
     else if (tocken -> type == 5 && flag == 0)
@@ -69,13 +74,13 @@ int check_value(t_token *tocken,t_command *cmd, int flag)
         ft_lstadd_back(&cmd -> arg,tocken,0);
         return(check_value(tocken -> next,cmd,0));
     }
-    else if (flag == 0 && tocken -> type == 1)
+    else if ((flag == 0 || flag == -1) && tocken -> type == 1 )
         return (check_left_arrow (tocken -> next,cmd,1));
-    else if (tocken -> type == 2  && flag == 0)
+    else if (tocken -> type == 2  && (flag == 0 || flag == -1))
         return (check_right_arrow(tocken -> next,cmd,1));
-    else if (flag == 0 && tocken -> type == 4 )
+    else if ((flag == 0 || flag == -1) && tocken -> type == 4 )
         return (check_double_left_arrow (tocken -> next,cmd,1));
-    else if (tocken -> type == 3  && flag == 0)
+    else if (tocken -> type == 3  && (flag == 0 || flag == -1))
         return (check_double_right_arrow(tocken -> next,cmd,1));
     else
         return (ft_error(tocken));
@@ -93,7 +98,7 @@ int check_double_left_arrow(t_token *tocken,t_command *cmd,int flag)
     else if (tocken -> type == 5 )
     {
         ft_lstadd_back(&cmd -> in_file,tocken,1);
-        return (check_value(tocken -> next,cmd,0));
+        return (check_value(tocken -> next,cmd,-1));
     }
     else
         return (ft_error(tocken));
@@ -111,7 +116,7 @@ int check_left_arrow(t_token *tocken,t_command *cmd,int flag)
     else if (tocken -> type == 5 )
     {
         ft_lstadd_back(&cmd -> in_file,tocken,0);
-        return (check_value(tocken -> next,cmd,0));
+        return (check_value(tocken -> next,cmd,-1));
     }
     else
         return (ft_error(tocken));
@@ -129,7 +134,7 @@ int check_double_right_arrow(t_token *tocken,t_command *cmd,int flag)
     else if (tocken -> type == 5 )
     {
         ft_lstadd_back(&cmd -> out_file,tocken,1);
-        return (check_value(tocken -> next , cmd, 0));
+        return (check_value(tocken -> next , cmd, -1));
     }
     else
         return (ft_error(tocken));
@@ -147,7 +152,7 @@ int check_right_arrow(t_token *tocken,t_command *cmd,int flag)
     else if (tocken -> type == 5 )
     {
         ft_lstadd_back(&cmd -> out_file,tocken,0);
-        return (check_value(tocken -> next , cmd, 0));
+        return (check_value(tocken -> next , cmd, -1));
     }
     else
         return (ft_error(tocken));
@@ -159,10 +164,10 @@ int analizar(t_token *tocken,t_command *cmd)
 
     cp_token = tocken;
     if (tocken -> type == 1)
-        return (check_right_arrow(cp_token -> next,cmd,2));
+        return (check_left_arrow(cp_token -> next,cmd,2));
     if (tocken -> type == 5)
     {
-        cmd -> command = tocken -> value;
+        cmd -> command = ft_strjoin2(tocken -> value, "");
         return (check_value(cp_token -> next,cmd,0));
     }
     else
@@ -171,14 +176,39 @@ int analizar(t_token *tocken,t_command *cmd)
 
 int analizador_sintactico(t_command * cmd)
 {
-    t_command * cp_cmd;
+    t_command * comm;
+    t_token *file;
+    t_token *in_file_next;
 
-    cp_cmd = cmd;
-    while (cp_cmd)
+    comm = cmd;
+    while (comm)
     {
-        if (!analizar(cp_cmd -> tokens,cp_cmd))
+        if (!analizar(comm -> tokens,comm))
+        {
             return (0);
-        cp_cmd = cp_cmd -> next;
+        }
+        comm = comm -> next;
+    }
+    comm = cmd;
+    while (comm)
+    {
+        if (comm ->out_file && comm ->next)
+        {
+		        file = ft_lstlast(comm -> out_file);
+		        in_file_next = malloc(sizeof(t_token));
+		        in_file_next -> value = ft_strjoin2( file ->value,"");
+		        in_file_next -> type = file ->type;
+		        in_file_next ->next =  NULL;
+		        if ( comm -> next -> in_file == NULL)
+		        {
+			        comm -> next -> in_file = in_file_next;
+		        }
+		        else
+		        {
+			        ft_lstadd_back(&comm ->next -> in_file,in_file_next,1);
+		        }
+        }
+        comm = comm -> next;
     }
     return (1);
 }

@@ -6,11 +6,11 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/28 13:46:38 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/01/25 15:10:29 by flvoicu          ###   ########.fr       */
+/*   Updated: 2024/06/10 20:18:13 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "minishell.h"
 
 int pass_space(char *str, int *pos)
 {
@@ -25,30 +25,46 @@ int pass_space(char *str, int *pos)
     return (0);
 }
 
-int get_len(char *str,int pos,int final)
+int especial_lend(char *str,int pos, int final)
+{
+    if (pos + 1 < final && ((str[pos] == '<' && str[pos+1] == '<') || (str[pos] == '>' && str[pos+1] == '>')))
+        return (2);
+    else
+        return (1);
+}
+int get_len(char *str,int pos,int final,t_token *tok)
 {
     int lend;
     int quo;
+    int flag;
 
     quo = 0;
     lend = 0;
+    if (str[pos] == '>' || str[pos] == '<' || str[pos] == '|')
+        return(especial_lend(str,pos,final));
     if (str[pos] == '"')
     {
         quo = 1;
         pos++;
     }
-    while (pos < final && str[pos] && ((str[pos] != ' ' && !quo) || quo))
+    while (pos < final && str[pos]  &&((str[pos] != ' ' && !quo) || quo))
     {
         pos++;
         lend++;
+        if (!quo && (str[pos] == '>' || str[pos] == '<' || str[pos] == '|'))
+            return (lend);
         if (str[pos] == '"')
           return (lend);
     }
-    //printf("lend: %i pos: %i\n",lend,pos);
+    if (quo)
+    {
+        write(1,"open quote\n",12);
+        return(0);
+    }
     return (lend);
 }
 
-char *get_value(char *str,int *pos,int final)
+char *get_value(char *str,int *pos,int final,t_token *tok)
 {
     int quo;
     int lend;
@@ -56,8 +72,11 @@ char *get_value(char *str,int *pos,int final)
     int pos2;
 
     quo = 0;
-    lend = get_len(str,*pos,final);
-    str2 = malloc(lend * sizeof(char));
+    lend = get_len(str,*pos,final,tok);
+    if (lend == 0)
+        return (NULL);
+    str2 = malloc(lend+1 * sizeof(char));
+    str2[lend] = '\0';
     if (str2 == NULL)
         return (NULL);
     pos2 = 0;
@@ -71,7 +90,6 @@ char *get_value(char *str,int *pos,int final)
     }
     if (str[*pos] == '"')
         (*pos)++;
-    //printf("%s",str2);
     return (str2);
 }
 
@@ -111,25 +129,25 @@ int get_type(t_token *list)
     prev = -1;
     while (nodo)
     {
-        
+
         nodo->type = choose_types(nodo);
         nodo = nodo -> next;
     }
     return (0);
 }
 
-t_token *get_token(int *pos,char *str,int final)
+t_token *get_token(int *pos,char *str,int final, char **env)
 {
     t_token *tok;
-    int quo;
     int pos2;
     int lend;
 
     tok = malloc(sizeof(t_token));
-    quo = 0;
     if (tok == NULL)
         return (NULL);
-    tok->value = get_value(str,pos,final);
+    tok->value = get_value(str,pos,final,tok);
+    parse_env(tok, env);
+    tok -> next = NULL;
     if (tok -> value == NULL)
         return (NULL);
     return (tok);
@@ -144,7 +162,7 @@ void print_list(t_token *tok)
     }
 }
 
-t_token *tokenizador(char *str,int init,int final)
+t_token *tokenizador(char *str,int init,int final,char **env)
 {
     int state;
     t_token *tok;
@@ -156,7 +174,9 @@ t_token *tokenizador(char *str,int init,int final)
     prev = NULL;
     while (init < final)
     {
-        tok = get_token(&init,str,final);
+        tok = get_token(&init,str,final,env);
+        if (tok && tok ->value == NULL)
+            return (NULL);
         pass_space(str,&init);
         if (tok == NULL)
             return (0);
@@ -168,6 +188,5 @@ t_token *tokenizador(char *str,int init,int final)
         state = 1;
     }
     get_type(l_tok);
-    //print_list(l_tok);
     return (l_tok);
 }

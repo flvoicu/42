@@ -3,14 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
+/*   By: aibanez- <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/01 18:06:02 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/01/25 15:27:30 by flvoicu          ###   ########.fr       */
+/*   Updated: 2023/02/12 19:29:46 by aibanez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include "../minishell.h"
+#include <stdlib.h>
 
 static char	**just_for_free(char **array, int j)
 {

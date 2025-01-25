@@ -6,11 +6,11 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/08 19:33:14 by flvoicu           #+#    #+#             */
-/*   Updated: 2025/01/25 14:54:43 by flvoicu          ###   ########.fr       */
+/*   Updated: 2024/06/10 20:14:21 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "minishell.h"
 /*
 char	**hacer_kk(t_command *comm)
 {
@@ -214,11 +214,11 @@ int	manage_args(t_pipe *pp, t_minishell *mini)
 		manage_pipe(pp);
 		comm = comm->next;
 		i++;
-		waitpid(pp->pid[i], &status, 0);
+		//waitpid(pp->pid[i], &status, 0);
 	}
 	close(pp->out[0]);
 	close(pp->out[1]);
-	while (--i)
+	while (--i >= 0 )
 		waitpid(pp->pid[i], &status, 0);
 	return (status);
 }

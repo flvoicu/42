@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_unset.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
+/*   By: aibanez- <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/07 16:46:48 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/01/25 14:54:35 by flvoicu          ###   ########.fr       */
+/*   Updated: 2024/06/07 16:46:50 by aibanez-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
-
+#include "minishell.h"
 void ft_unset(t_command *cmd,char **env)
 {
     int pos1;

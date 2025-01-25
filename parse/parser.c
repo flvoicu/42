@@ -6,11 +6,13 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/28 13:46:38 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/01/25 15:27:52 by flvoicu          ###   ########.fr       */
+/*   Updated: 2024/06/10 20:17:29 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+
+#include "minishell.h"
+#include "get_next_line.h"
 
 t_command *create_struct(void)
 {
@@ -28,7 +30,7 @@ t_command *create_struct(void)
 }
 
 
-t_command *get_command(char *str,int init,int final)
+t_command *get_command(char *str,int init,int final,char **env)
 {
     int pos;
     int type;
@@ -41,11 +43,11 @@ t_command *get_command(char *str,int init,int final)
     if (!cmd)
         return (NULL);
     pos = init;
-    cmd -> tokens = tokenizador(str,init,final);
+    cmd -> tokens = tokenizador(str,init,final,env);
     return (cmd);
 }
 
-t_command *parser()
+t_command *parser(char **env)
 {
     char *str;
     int pos1;
@@ -55,7 +57,7 @@ t_command *parser()
     t_command *prev_cmd;
     t_command *next_cmd;
 
-    str  = readline("");
+    str  = get_next_line(0);
     if (str[0] == '\n')
         return (0);
     cmd = NULL;
@@ -73,7 +75,9 @@ t_command *parser()
                 quo = 1;
             pos2++;
         }
-        next_cmd = get_command(str,pos1,pos2);
+        next_cmd = get_command(str,pos1,pos2,env);
+        if (next_cmd -> tokens == NULL)
+            return NULL;
         if (cmd == NULL)
             cmd = next_cmd;
         if (prev_cmd)
@@ -84,6 +88,8 @@ t_command *parser()
         else
             pos1 = pos2;
     }
-    printf("\nsintaxis: %i\n",analizador_sintactico(cmd));
+    if (!analizador_sintactico(cmd))
+        return (NULL);
+    free(str);
     return (cmd);
 }
