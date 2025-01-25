@@ -35,8 +35,6 @@ t_command *get_command(char *str,int init,int final,char **env)
     char *value;
     t_command *cmd;
 
-    if (str[final] == '\0')
-        final--;
     cmd = create_struct();
     if (!cmd)
         return (NULL);

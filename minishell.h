@@ -60,7 +60,7 @@ void ft_lstadd_back(t_token **lst, t_token *new,int flag);
 t_token *tokenizador(char *str,int init,int final,char **env);
 int analizador_sintactico(t_command * cmd);
 void print_list(t_token *tok);
-t_command *parser();
+t_command *parser(char **env);
 void ft_env(char **env);
 int ft_strcmp(const char *s1, const char *s2);
 void	ft_putstr_fd(char *s, int fd);

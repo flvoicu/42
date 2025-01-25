@@ -29,10 +29,13 @@ void change_value(char *value, char *env_value, int lend,char *new_value)
             pos3 = 0;
             while (env_value[pos3])
                 new_value[pos2++] = env_value[pos3++];
+            while(value[pos] != ' ' && value[pos])
+                pos++;
         }
         else
             new_value[pos2++] = value[pos++];
     }
+    //printf("%s",new_value);
 }
 char *change_env_value(t_token *tok, char **env)
 {
@@ -48,11 +51,13 @@ char *change_env_value(t_token *tok, char **env)
         pos++;
     env_name = get_env_name(tok -> value, &pos);
     env_value = get_value_env(env_name,env);
-    free(env_name);
     if ( env_value == NULL )
         return(NULL);
-    lend = ft_strlen(tok -> value) - 1 - ft_strlen(env_name) + ft_strlen(env_value);
-    new_value = malloc(lend * sizeof(char));
+    lend = ft_strlen(tok -> value)  - ft_strlen(env_name) + ft_strlen(env_value);
+    new_value = malloc((lend + 1) * sizeof(char));
+    if (new_value == NULL)
+        return (NULL);
+    new_value[lend] = '\0';
     change_value(tok -> value, env_value, lend,new_value);
     return (new_value);
 }   
@@ -63,18 +68,21 @@ void parse_env(t_token *tok, char **env)
     char *new_value;
 
     pos = 0;
-    printf("%i\n",(int)ft_strlen(tok -> value));
+    new_value = NULL;
+    //printf("%s\n",tok -> value);
     while (tok -> value[pos])
     {
-        while (tok -> value[pos] != '$' && tok -> value[pos])
-            pos++;
-        new_value = change_env_value(tok,env);
+        printf("%s",)
+        if (tok -> value[pos] == '$' && tok -> value[pos])
+        {
+            new_value = change_env_value(tok,env);
+        }
         if (new_value != NULL)
         {
-            free( tok -> value );
+            //free( tok -> value );
+
             tok -> value = new_value;
-            printf("%s",tok->value);
-            exit (1);
+            printf("%s\n",tok->value);
         }
         pos++;
     }

@@ -66,6 +66,8 @@ int main (int argc, char **argv,char  **envp)
     //{
         write(1,"minishell % ",13);
         mini.cmd = parser(mini.env);
+        printf("aaaaaa\n");
+
         pritn_struct(mini.cmd);
         /*if ( mini.cmd)
         {
@@ -78,9 +80,9 @@ int main (int argc, char **argv,char  **envp)
                 ft_unset(mini.cmd,mini.env);
             else if (mini.cmd && !ft_strcmp(mini.cmd -> command,"exit"))
                 ft_exit(&mini,1);
-            else
+            else*/
                 pipex(&mini);
-        }*/
+        //}
         //ft_exit(&mini,-1);
         //pos++;
     //}
