@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aibanez- <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/01 18:06:02 by aibanez-          #+#    #+#             */
-/*   Updated: 2023/02/12 19:29:46 by aibanez-         ###   ########.fr       */
+/*   Updated: 2025/02/06 11:38:38 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-static char	**just_for_free(char **array, int j)
+char	**free_error(char **array, int j)
 {
 	while (j >= 0)
 	{
@@ -69,7 +69,7 @@ static char	**set_num_letters(char *s, char **str, char c, int word_count)
 		}
 		str[str_pos] = malloc(count + 1);
 		if (!str[str_pos])
-			return (just_for_free(str, str_pos));
+			return (free_error(str, str_pos));
 		str_pos++;
 	}
 	return (str);
@@ -107,13 +107,9 @@ char	**ft_split(char const *s, char c)
 {
 	char	**str;
 	int		word_count;
-	int		pos;
-	int		s_pos;
 
 	if (!s)
 		return (0);
-	pos = 0;
-	s_pos = 0;
 	word_count = count_words((char *)s, c);
 	str = malloc((word_count + 1) * sizeof(char *));
 	if (!str)

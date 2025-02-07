@@ -6,57 +6,71 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/15 18:41:33 by flvoicu           #+#    #+#             */
-/*   Updated: 2024/06/10 20:27:36 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/07 12:20:10 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-char	*ft_strjoin2(char const *s1, char const *s2)
+void	update_var(char *var, char *data)
 {
-	int		pos_s;
-	int		str_pos;
-	char	*str;
+	int	i;
+	int	len;
 
-	pos_s = 0;
-	str_pos = 0;
-	if (s1[0] == '\0' && s2[0] == '\0')
+	i = 0;
+	len = ft_strlen(var);
+	while (mini.env[i] && \
+	(mini.env[i][len] != '=' || \
+	ft_strncmp(mini.env[i], var, len) != 0))
+		i++;
+	if (!mini.env[i])
+		return ;
+	free(mini.env[i]);
+	mini.env[i] = data;
+}
+
+char	*ft_getenv(char *var, int len)
+{
+	int	i;
+
+	i = 0;
+	if (!len)
+		len = ft_strlen(var);
+	while (mini.env[i] && \
+	(mini.env[i][len] != '=' || \
+	ft_strncmp(mini.env[i], var, len) != 0))
+		i++;
+	if (!mini.env[i])
 		return (0);
-	str = malloc((ft_strlen((char *)s1) + ft_strlen((char *)s2)) + 1);
-	if (str == NULL)
-		return (NULL);
-	while ( s1 && s1[pos_s] != '\0')
-	{
-		str[str_pos++] = s1[pos_s++];
-	}
-	pos_s = 0;
-	while (s2 && s2[pos_s] != '\0')
-	{
-		str[str_pos++] = s2[pos_s++];
-	}
-	str[str_pos] = '\0';
-	return (str);
+	return (mini.env[i] + len + 1);
 }
 
-int link_list_len(t_token *list)
+void	set_env(char **env)
 {
-    int lend;
+	int		i;
+	int		len;
+	char	*tmp;
 
-    lend = 0;
-    while (list)
-    {
-        list = list -> next;
-        lend++;;
-    }
-    return(lend);
+	i = 0;
+	len = ft_pointer_lend(env) + 1;
+	mini.env = malloc(len * sizeof(char *));
+	while (env[i])
+	{
+		tmp = ft_strdup(env[i]);
+		if (!tmp)
+			free_error(mini.env, i);
+		else
+			mini.env[i++] = tmp;
+	}
+	mini.env[i] = NULL;
 }
 
-int ft_pointer_lend(char **pointer)
+int	ft_pointer_lend(char **pointer)
 {
-    int lend;
+	int	lend;
 
-    lend = 0;
-    while (pointer[lend] != NULL)
-        lend++;
-    return (lend);
+	lend = 0;
+	while (pointer[lend] != NULL)
+		lend++;
+	return (lend);
 }

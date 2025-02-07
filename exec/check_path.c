@@ -6,19 +6,17 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/28 20:34:04 by flvoicu           #+#    #+#             */
-/*   Updated: 2024/06/10 20:14:55 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/07 12:17:24 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-static int	ft_strchr2(char *s, int c)
+int	ft_strchr(char *s, int c)
 {
-	int		i;
-	int		a;
-	char	*b;
+	int	i;
+	int	a;
 
-	b = (char *)s;
 	i = 0;
 	a = i;
 	while (c >= 256)
@@ -37,7 +35,6 @@ static int	ft_strchr2(char *s, int c)
 static char	**get_path(char **env)
 {
 	int		i;
-	int		r;
 	char	**paths;
 
 	i = 0;
@@ -71,12 +68,12 @@ static char	*find_path(char *name, char **paths)
 			path = tmp;
 		else
 		{
-			free (paths[i]);
-			free (tmp);
+			free(paths[i]);
+			free(tmp);
 		}
 		i++;
 	}
-	free (paths);
+	free(paths);
 	return (path);
 }
 
@@ -87,7 +84,7 @@ char	*check_path(char **name, char **env)
 	int		cnt;
 
 	tmp = *name;
-	cnt = ft_strchr2(*name, '/');
+	cnt = ft_strchr(*name, '/');
 	if (cnt)
 	{
 		path = tmp;

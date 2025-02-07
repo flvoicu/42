@@ -6,7 +6,7 @@
 #    By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/04/18 12:43:06 by flvoicu           #+#    #+#              #
-#    Updated: 2025/01/25 15:34:35 by flvoicu          ###   ########.fr        #
+#    Updated: 2025/02/06 18:56:40 by flvoicu          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,24 +14,25 @@ NAME = minishell
 
 SRC =	./utils/ft_split.c\
 		./utils/minishell_utils.c\
-		./utils/get_value_env.c\
+		./utils/cmd_utils.c\
+		./utils/token_utils.c\
 		./utils/utils.c\
 \
-		./built-ins/ft_cd.c\
-		./built-ins/ft_echo.c\
-		./built-ins/ft_env.c\
-		./built-ins/ft_exit.c\
-		./built-ins/ft_pwd.c\
-		./built-ins/ft_unset.c\
-\
-		./parse/analizador_sintactico.c\
+		./parse/parser_utils.c\
+		./parse/args_utils.c\
 		./parse/parser.c\
-		./parse/tokenizador.c\
-		./parse/change_env.c\
 \
 		./exec/check_path.c\
-		./exec/command_exec.c\
+		./exec/pipex_utils.c\
 		./exec/pipex.c\
+\
+		./built-ins/ft_env.c\
+		./built-ins/ft_pwd.c\
+		./built-ins/ft_echo.c\
+		./built-ins/ft_unset.c\
+		./built-ins/ft_export.c\
+		./built-ins/ft_cd.c\
+		./built-ins/ft_exit.c\
 \
 		./minishell.c
 
@@ -39,9 +40,9 @@ OBJ = $(SRC:.c=.o)
 
 OBJ_BONUS = $(SRC_BONUS:.c=.o)
 
-CFLAGS := #-Wall -Wextra -Werror
+CFLAGS := -Wall -Wextra -Werror -fsanitize=address -g 
 RM = rm -f
-CC := gcc
+CC := cc
 
 all: $(NAME)
 

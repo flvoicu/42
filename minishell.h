@@ -6,23 +6,31 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/28 13:44:09 by aibanez-          #+#    #+#             */
-/*   Updated: 2024/06/10 20:24:40 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/07 12:27:25 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef MINISHELL
-# define MINISHELL
+#ifndef MINISHELL_H
+# define MINISHELL_H
 
+# define INPUT 2
+# define TRUNCATE 3
+# define APPEND 4
+# define HEREDOC 5
+
+# define S_QUOT 6
+# define D_QUOT 7
+
+# include <string.h>
 # include <unistd.h>
 # include <stdlib.h>
 # include <stdio.h>
 # include <errno.h>
 # include <fcntl.h>
-# include <stdlib.h>
 # include <readline/readline.h>
-#include <sys/wait.h>
-#include <sys/stat.h>
-
+# include <readline/history.h>
+# include <sys/wait.h>
+# include <sys/stat.h>
 
 typedef struct s_pipe
 {
@@ -33,66 +41,104 @@ typedef struct s_pipe
 
 typedef struct s_token
 {
-    char    *value;
-    int     type;
+	char			*str;
+	int				file_type;
 	struct s_token	*next;
-}	t_token;
+}				t_token;
 
-typedef struct s_command
+typedef struct s_cmd
 {
-    char *command;
-    t_token *arg;
-    t_token *in_file;
-    t_token *out_file;
-    t_token *tokens;
-	struct s_command	*next;
-}	t_command;
+	char			*cmd;
+	t_token			*arg;
+	t_token			*in_file;
+	t_token			*out_file;
+	struct s_cmd	*next;
+}				t_cmd;
+
+typedef struct s_parser
+{
+	char		*str;
+	char		**target;
+// [0] = -1 | 1 (open || close) && [1] (single || double)
+	int			quot[2];
+	int			i;
+	int			start;
+	int			file_type;
+	t_cmd		*cmd;
+}				t_parser;
 
 typedef struct s_minishell
 {
-    t_command *cmd;
-    char    **env;
-} t_minishell;
+	t_cmd	*cmd;
+	char	**env;
+}				t_minishell;
 
+t_minishell	mini;
 
-t_token *ft_lstlast(t_token *lst);
-void ft_lstadd_back(t_token **lst, t_token *new,int flag);
-t_token *tokenizador(char *str,int init,int final,char **env);
-int analizador_sintactico(t_command * cmd);
-void print_list(t_token *tok);
-t_command *parser(char **env);
-void ft_env(char **env);
-int ft_strcmp(const char *s1, const char *s2);
-void	ft_putstr_fd(char *s, int fd);
-void ft_echo(t_command *cmd,char **env);
-char *get_value_env(char *var,char **env);
-size_t	ft_strlen(const char *str);
-void ft_pwd(char **env,t_command *cmd);
-void ft_cd(t_command *cmd,char **env);
-int	ft_strncmp(const char *s1, const char *s2, size_t n);
-int find_char(char *str,char c);
-char	**ft_split(char const *s, char c);
-void ft_unset(t_command *cmd,char **env);
-int link_list_len(t_token *list);
-char	*ft_strjoin2(char const *s1, char const *s2);
-int link_list_len(t_token *list);
-int ft_pointer_lend(char **pointer);
-void ft_export (t_command *cmd);
-void free_env(char **env);
-int ft_exit(t_minishell *mini, int flag);
-char *get_env_name(char *str,int *pos);
-void parse_env(t_token *tok, char **env);
+// built-ins
+void	ft_env(void);
+void	ft_pwd(void);
+void	ft_export(t_cmd *cmd);
+void	ft_unset(t_cmd *cmd);
+void	ft_echo(t_cmd *cmd);
+void	ft_cd(t_cmd *cmd);
+void	ft_exit(int flag);
 
-int check_double_left_arrow(t_token *tocken,t_command *cmd,int flag);
-int check_left_arrow(t_token *tocken,t_command *cmd,int flag);
-int check_double_right_arrow(t_token *tocken,t_command *cmd,int flag);
-int check_right_arrow(t_token *tocken,t_command *cmd,int flag);
+// mini_utils
+void	update_var(char *var, char *data);
+char	*ft_getenv(char *var, int len);
+int		ft_pointer_lend(char **pointer);
+void	set_env(char **env);
 
-int		ft_com_len(t_command *comm);
+// utils
+int		ft_strncmp(const char *s1, const char *s2, size_t n);
 char	*ft_strjoin(char const *s1, char const *s2);
-int		manage_args(t_pipe *pp, t_minishell *mini);
-int		pipex( t_minishell *mini);
+int		ft_strcmp(const char *s1, const char *s2);
+size_t	ft_strlen(const char *s);
+char	*ft_strdup(const char *s1);
+
+// token_utils 
+t_token	*init_token(void);
+int		token_len(t_token *list);
+t_token	*get_last_token(t_token **token);
+void	free_token(t_token	*tmp);
+
+// ft_split
+char	**ft_split(char const *s, char c);
+char	**free_error(char **array, int j);
+
+// cmd_utils
+t_cmd	*init_cmd(void);
+int		cmd_len(t_cmd *cmd);
+void	free_cmd(t_cmd **cmd);
+
+// parser
+int		parser(char *input);
+
+// parser_utils
+int		check_char(char *str, char c);
+void	init_vars(t_parser *vars, char **input);
+void	check_input_quots(t_parser *vars);
+int		check_str_quots(int *quot, char c);
+
+// args_utils
+void	check_vars(t_parser *vars);
+void	clean_quotes(char **str, int cnt);
+char	*check_env(t_parser *vars, int *v);
+void	insert_var(char **str, int *num, char *var);
+void	check_line(t_parser vars);
+
+// pipex
+void	pipex(void);
+
+// pipex_utils
+void	manage_in(t_cmd *cmd, t_pipe *pp);
+void	close_pipes(t_pipe *pp);
+void	manage_pipe(t_pipe *pp);
+void	heredoc(t_token *file, t_pipe *pp);
+void	manage_out(t_cmd *cmd);
+
+// check_path
 char	*check_path(char **name, char **env);
 
 #endif
-
