@@ -6,7 +6,7 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/28 13:44:09 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/02/07 12:27:25 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/07 13:26:16 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@
 # include <stdio.h>
 # include <errno.h>
 # include <fcntl.h>
+# include <signal.h>
 # include <readline/readline.h>
 # include <readline/history.h>
 # include <sys/wait.h>

@@ -6,7 +6,7 @@
 #    By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/04/18 12:43:06 by flvoicu           #+#    #+#              #
-#    Updated: 2025/02/06 18:56:40 by flvoicu          ###   ########.fr        #
+#    Updated: 2025/02/07 13:37:45 by flvoicu          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -38,16 +38,15 @@ SRC =	./utils/ft_split.c\
 
 OBJ = $(SRC:.c=.o)
 
-OBJ_BONUS = $(SRC_BONUS:.c=.o)
-
-CFLAGS := -Wall -Wextra -Werror -fsanitize=address -g 
+CFLAGS := -Wall -Wextra -Werror  -I/opt/homebrew/opt/readline/include -fsanitize=address -g
+LDFLAGS := -L/opt/homebrew/opt/readline/lib
 RM = rm -f
 CC := cc
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
-		$(CC) $(CFLAGS) -o $(NAME) $(OBJ) -lreadline
+		$(CC) $(CFLAGS) -o $(NAME) $(OBJ) $(LDFLAGS) -lreadline -ltermcap
 
 clean:
 	$(RM) $(OBJ) $(OBJ_BONUS) 

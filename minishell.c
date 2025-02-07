@@ -6,13 +6,30 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 14:26:07 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/02/07 13:21:49 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/07 13:38:44 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
 t_minishell	mini;
+
+void handle_signal(int sig)
+{
+    if (sig == SIGINT)
+    {
+        printf("\n");
+		rl_on_new_line();
+        rl_replace_line("", 0);
+        rl_redisplay();
+    }
+}
+
+void setup_signals(void)
+{
+    signal(SIGINT, handle_signal);
+    signal(SIGQUIT, SIG_IGN);
+}
 
 void	choose_cmd(void)
 {
@@ -36,13 +53,12 @@ int	main(int argc, char **argv, char **env)
 		return (1);
 	(void)argv;
 	set_env(env);
+	setup_signals();
 	while (1)
 	{
 		input = readline("minishell% ");
 		if (!input)
-		{
 			ft_exit(1);
-		}
 		add_history(input);
 		if (parser(input))
 		{
