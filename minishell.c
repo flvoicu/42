@@ -6,7 +6,7 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 14:26:07 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/02/07 13:38:44 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/08 12:27:33 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,14 +33,19 @@ void setup_signals(void)
 
 void	choose_cmd(void)
 {
-	if (!ft_strcmp(mini.cmd->cmd, "cd") && !mini.cmd->next)
-		ft_cd(mini.cmd);
-	else if (!ft_strcmp(mini.cmd->cmd, "export") && !mini.cmd->next)
-		ft_export(mini.cmd);
-	else if (!ft_strcmp(mini.cmd->cmd, "unset") && !mini.cmd->next)
-		ft_unset(mini.cmd);
-	else if (!ft_strcmp(mini.cmd->cmd, "exit") && !mini.cmd->next)
-		ft_exit(1);
+	if (mini.cmd->cmd && !mini.cmd->next)
+	{
+		if (!ft_strcmp(mini.cmd->cmd, "cd"))
+			ft_cd(mini.cmd);
+		else if (!ft_strcmp(mini.cmd->cmd, "export"))
+			ft_export(mini.cmd);
+		else if (!ft_strcmp(mini.cmd->cmd, "unset"))
+			ft_unset(mini.cmd);
+		else if (!ft_strcmp(mini.cmd->cmd, "exit"))
+			ft_exit(1);
+		else
+			pipex();
+	}
 	else
 		pipex();
 }
@@ -62,8 +67,7 @@ int	main(int argc, char **argv, char **env)
 		add_history(input);
 		if (parser(input))
 		{
-			if (mini.cmd->cmd)
-				choose_cmd();
+			choose_cmd();
 			free_cmd(&mini.cmd);
 		}
 		free(input);

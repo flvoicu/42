@@ -6,7 +6,7 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/19 18:10:25 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/02/07 12:22:14 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/08 12:29:12 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,12 +32,12 @@ void	ft_exit(int flag)
 	free_cmd(&mini.cmd);
 	if (flag == 1)
 	{
-		write(1, "Exit minishell\n", 16);
+		printf("exit\n");
 		exit(1);
 	}
 	else if (flag == 2)
 	{
-		write(1, "Malloc Error\n", 14);
+		printf("Malloc Error\n");
 		exit(1);
 	}
 }
