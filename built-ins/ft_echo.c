@@ -6,7 +6,7 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 15:21:57 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/02/07 12:20:31 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/08 12:59:55 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	ft_echo(t_cmd *cmd)
 
 	tmp = cmd->arg;
 	end = "\n";
-	if (tmp && ft_strcmp(tmp->str, "-n"))
+	if (tmp && ft_strcmp(tmp->str, "-n") == 0)
 	{
 		end = "";
 		tmp = tmp->next;
