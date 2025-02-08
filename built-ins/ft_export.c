@@ -50,11 +50,9 @@ void	set_var(t_token *arg)
 	if (!tmp)
 		ft_exit(2);
 	while (g_mini.env[j])
-	{
 		tmp[i++] = g_mini.env[j++];
-	}
 	tmp[i++] = ft_strdup(arg->str);
-    tmp[i] = NULL;
+	tmp[i] = NULL;
 	free(g_mini.env);
 	g_mini.env = tmp;
 }

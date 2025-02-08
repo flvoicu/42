@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   g_minishell.c                                        :+:      :+:    :+:   */
+/*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -14,21 +14,21 @@
 
 t_minishell	g_mini;
 
-void handle_signal(int sig)
+void	handle_signal(int sig)
 {
-    if (sig == SIGINT)
-    {
-        printf("\n");
+	if (sig == SIGINT)
+	{
+		printf("\n");
 		rl_on_new_line();
-        rl_replace_line("", 0);
-        rl_redisplay();
-    }
+		rl_replace_line("", 0);
+		rl_redisplay();
+	}
 }
 
-void setup_signals(void)
+void	setup_signals(void)
 {
-    signal(SIGINT, handle_signal);
-    signal(SIGQUIT, SIG_IGN);
+	signal(SIGINT, handle_signal);
+	signal(SIGQUIT, SIG_IGN);
 }
 
 void	choose_cmd(void)
@@ -61,7 +61,7 @@ int	main(int argc, char **argv, char **env)
 	setup_signals();
 	while (1)
 	{
-		input = readline("g_minishell% ");
+		input = readline("minishell% ");
 		if (!input)
 			ft_exit(1);
 		add_history(input);

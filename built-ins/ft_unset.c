@@ -47,7 +47,8 @@ void	ft_unset(t_cmd *cmd)
 	while (arg)
 	{
 		i = 0;
-		while (g_mini.env[i] != NULL && (g_mini.env[i][ft_strlen(arg->str)] != '=' \
+		while (g_mini.env[i] != NULL && \
+		(g_mini.env[i][ft_strlen(arg->str)] != '=' \
 		|| ft_strncmp(g_mini.env[i], arg->str, ft_strlen(arg->str)) != 0))
 			i++;
 		if (g_mini.env[i])
