@@ -6,7 +6,7 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/07 16:46:48 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/02/07 12:23:39 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/08 13:12:38 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,21 +21,21 @@ void	del_var(int del)
 
 	i = 0;
 	j = 0;
-	len = ft_pointer_lend(mini.env);
+	len = ft_pointer_lend(g_mini.env);
 	tmp = malloc(len * sizeof(char *));
 	if (!tmp)
 		ft_exit(2);
-	while (mini.env[j])
+	while (g_mini.env[j])
 	{
 		if (j != del)
-			tmp[i++] = mini.env[j];
+			tmp[i++] = g_mini.env[j];
 		else
-			free(mini.env[j]);
+			free(g_mini.env[j]);
 		j++;
 	}
 	tmp[i] = NULL;
-	free(mini.env);
-	mini.env = tmp;
+	free(g_mini.env);
+	g_mini.env = tmp;
 }
 
 void	ft_unset(t_cmd *cmd)
@@ -47,10 +47,10 @@ void	ft_unset(t_cmd *cmd)
 	while (arg)
 	{
 		i = 0;
-		while (mini.env[i] != NULL && (mini.env[i][ft_strlen(arg->str)] != '=' \
-		|| ft_strncmp(mini.env[i], arg->str, ft_strlen(arg->str)) != 0))
+		while (g_mini.env[i] != NULL && (g_mini.env[i][ft_strlen(arg->str)] != '=' \
+		|| ft_strncmp(g_mini.env[i], arg->str, ft_strlen(arg->str)) != 0))
 			i++;
-		if (mini.env[i])
+		if (g_mini.env[i])
 			del_var(i);
 		arg = arg->next;
 	}

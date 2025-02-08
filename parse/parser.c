@@ -6,7 +6,7 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/28 13:46:38 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/02/08 12:56:03 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/08 13:11:29 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,7 @@ int	parser(char	*input)
 
 	init_vars(&vars, &input);
 	check_line(vars);
-	if (!mini.cmd)
+	if (!g_mini.cmd)
 		return (0);
 	while (vars.str[vars.i])
 	{

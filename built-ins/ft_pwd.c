@@ -6,7 +6,7 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/06 18:35:19 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/02/07 12:20:00 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/08 13:12:26 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@ void	ft_pwd(void)
 	int	i;
 
 	i = 0;
-	while (mini.env[i] != NULL && ft_strncmp(mini.env[i], "PWD=", 4) != 0)
+	while (g_mini.env[i] != NULL && ft_strncmp(g_mini.env[i], "PWD=", 4) != 0)
 		i++;
-	if (mini.env[i])
-		printf("%s\n", mini.env[i]);
+	if (g_mini.env[i])
+		printf("%s\n", g_mini.env[i]);
 }

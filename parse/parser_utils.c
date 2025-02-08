@@ -6,7 +6,7 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/28 13:46:38 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/02/07 12:10:53 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/08 13:11:23 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,10 @@ int	check_char(char *str, char c)
 
 void	init_vars(t_parser *vars, char	**input)
 {
-	mini.cmd = init_cmd();
+	g_mini.cmd = init_cmd();
 	vars->i = 0;
 	vars->str = *input;
-	vars->cmd = mini.cmd;
+	vars->cmd = g_mini.cmd;
 	vars->target = 0;
 	vars->start = 0;
 	vars->quot[0] = 1;
@@ -109,11 +109,11 @@ void	check_line(t_parser vars)
 	}
 	if (vars.quot[1] == -1)
 	{
-		printf("minishell: syntax error near unexpected token `");
+		printf("g_minishell: syntax error near unexpected token `");
 		if (vars.str[vars.i])
 			printf("%c'\n", vars.str[vars.i]);
 		else
 			printf("newline'\n");
-		free_cmd(&mini.cmd);
+		free_cmd(&g_mini.cmd);
 	}
 }

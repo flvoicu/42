@@ -6,7 +6,7 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/19 18:10:25 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/02/08 12:29:12 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/08 13:13:07 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,8 @@ void	free_env(char **env)
 
 void	ft_exit(int flag)
 {
-	free_env(mini.env);
-	free_cmd(&mini.cmd);
+	free_env(g_mini.env);
+	free_cmd(&g_mini.cmd);
 	if (flag == 1)
 	{
 		printf("exit\n");

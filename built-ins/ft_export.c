@@ -6,7 +6,7 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/19 18:55:20 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/02/07 13:21:43 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/08 13:12:53 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,18 +45,18 @@ void	set_var(t_token *arg)
 
 	i = 0;
 	j = 0;
-	len = ft_pointer_lend(mini.env) + 2;
+	len = ft_pointer_lend(g_mini.env) + 2;
 	tmp = malloc(len * sizeof(char *));
 	if (!tmp)
 		ft_exit(2);
-	while (mini.env[j])
+	while (g_mini.env[j])
 	{
-		tmp[i++] = mini.env[j++];
+		tmp[i++] = g_mini.env[j++];
 	}
 	tmp[i++] = ft_strdup(arg->str);
     tmp[i] = NULL;
-	free(mini.env);
-	mini.env = tmp;
+	free(g_mini.env);
+	g_mini.env = tmp;
 }
 
 void	ft_export(t_cmd *cmd)

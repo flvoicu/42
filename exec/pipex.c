@@ -85,14 +85,14 @@ static int	manage_args(t_pipe *pp)
 	t_cmd	*cmd;
 
 	i = 0;
-	cmd = mini.cmd;
+	cmd = g_mini.cmd;
 	while (cmd)
 	{
 		pp->pid[i] = fork();
 		if (pp->pid[i] == 0)
 		{
 			manage_files(cmd, pp);
-			choose_cmd_pipex(cmd, mini.env);
+			choose_cmd_pipex(cmd, g_mini.env);
 		}
 		manage_pipe(pp);
 		cmd = cmd->next;
@@ -120,7 +120,7 @@ void	pipex(void)
 		perror("Pipe creation failed");
 		ft_exit(2);
 	}
-	num = cmd_len(mini.cmd) + 1;
+	num = cmd_len(g_mini.cmd) + 1;
 	pp.pid = malloc((num) * sizeof(pid_t));
 	manage_args(&pp);
 	free(pp.pid);

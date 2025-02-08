@@ -6,7 +6,7 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/28 13:44:09 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/02/08 12:46:16 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/08 13:10:42 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ typedef struct s_minishell
 	char	**env;
 }				t_minishell;
 
-extern t_minishell	mini;
+extern t_minishell	g_mini;
 
 // built-ins
 void	ft_env(void);
