@@ -79,7 +79,7 @@ static void	clean_quotes(char **str, int cnt)
 	quot[1] = 0;
 	tmp = malloc(strlen(*str) - cnt + 2);
 	if (!tmp)
-		ft_exit(1);
+		ft_exit(2);
 	while ((*str)[i])
 	{
 		if ((*str)[i] == '\'' && !quot[1])
@@ -138,5 +138,6 @@ void	check_vars(t_parser *vars)
 			free (value);
 		}
 	}
-	clean_quotes(vars->target, var[2]);
+	if (var[2])
+		clean_quotes(vars->target, var[2]);
 }

@@ -39,7 +39,7 @@ static void	check_target(t_parser *vars)
 			return ;
 	nums[0] = vars->start;
 	nums[1] = vars->i - 1;
-	while (vars->str[nums[0]] && check_char("<> ", vars->str[nums[0]]))
+	while (vars->str[nums[0]] && check_char("<>| ", vars->str[nums[0]]))
 		nums[0]++;
 	while (nums[1] >= 0 && check_char("<>| ", vars->str[nums[1]]))
 		nums[1]--;
