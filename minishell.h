@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
+/*   By: flvoicu <flvoicu@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/28 13:44:09 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/02/08 13:10:42 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/17 17:29:16 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ typedef struct s_pipe
 {
 	int			in[2];
 	int			out[2];
-	pid_t		*pid;
+	pid_t		pid;
 }				t_pipe;
 
 typedef struct s_token
@@ -72,6 +72,8 @@ typedef struct s_minishell
 {
 	t_cmd	*cmd;
 	char	**env;
+	int		last_child;
+	int		status;
 }				t_minishell;
 
 extern t_minishell	g_mini;
@@ -86,10 +88,16 @@ void	ft_cd(t_cmd *cmd);
 void	ft_exit(int flag);
 
 // mini_utils
+void	set_var(t_token *arg);
 void	update_var(char *var, char *data);
 char	*ft_getenv(char *var, int len);
 int		ft_pointer_lend(char **pointer);
 void	set_env(char **env);
+
+// itoa atoi
+int		check_char(char *str, char c);
+char	*ft_itoa(int n);
+int		ft_atoi(const char *str);
 
 // utils
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
@@ -106,7 +114,7 @@ void	free_token(t_token	*tmp);
 
 // ft_split
 char	**ft_split(char const *s, char c);
-char	**free_error(char **array, int j);
+void	free_error(char **array, int j);
 
 // cmd_utils
 t_cmd	*init_cmd(void);
@@ -117,15 +125,13 @@ void	free_cmd(t_cmd **cmd);
 int		parser(char *input);
 
 // parser_utils
-int		check_char(char *str, char c);
 void	init_vars(t_parser *vars, char **input);
 void	check_input_quots(t_parser *vars);
 int		check_str_quots(int *quot, char c);
 
 // args_utils
 void	check_vars(t_parser *vars);
-void	clean_quotes(char **str, int cnt);
-char	*check_env(t_parser *vars, int *v);
+void	read_heredoc(char	**target);
 void	insert_var(char **str, int *num, char *var);
 void	check_line(t_parser vars);
 
@@ -136,7 +142,6 @@ void	pipex(void);
 void	manage_in(t_cmd *cmd, t_pipe *pp);
 void	close_pipes(t_pipe *pp);
 void	manage_pipe(t_pipe *pp);
-void	heredoc(t_token *file, t_pipe *pp);
 void	manage_out(t_cmd *cmd);
 
 // check_path

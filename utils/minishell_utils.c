@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   g_minishell_utils.c                                :+:      :+:    :+:   */
+/*   minishell_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
+/*   By: flvoicu <flvoicu@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/15 18:41:33 by flvoicu           #+#    #+#             */
-/*   Updated: 2025/02/07 12:20:10 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/17 17:31:17 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,27 @@ void	update_var(char *var, char *data)
 		return ;
 	free(g_mini.env[i]);
 	g_mini.env[i] = data;
+}
+
+void	set_var(t_token *arg)
+{
+	int		i;
+	int		j;
+	int		len;
+	char	**tmp;
+
+	i = 0;
+	j = 0;
+	len = ft_pointer_lend(g_mini.env) + 2;
+	tmp = malloc(len * sizeof(char *));
+	if (!tmp)
+		ft_exit(2);
+	while (g_mini.env[j])
+		tmp[i++] = g_mini.env[j++];
+	tmp[i++] = ft_strdup(arg->str);
+	tmp[i] = NULL;
+	free(g_mini.env);
+	g_mini.env = tmp;
 }
 
 char	*ft_getenv(char *var, int len)
@@ -50,6 +71,7 @@ void	set_env(char **env)
 	int		i;
 	int		len;
 	char	*tmp;
+	char	*num;
 
 	i = 0;
 	len = ft_pointer_lend(env) + 1;
@@ -59,8 +81,15 @@ void	set_env(char **env)
 		tmp = ft_strdup(env[i]);
 		if (!tmp)
 			free_error(g_mini.env, i);
-		else
-			g_mini.env[i++] = tmp;
+		if (ft_strncmp(tmp, "SHLVL=", 6) == 0)
+		{
+			len = ft_atoi(tmp + 6);
+			free (tmp);
+			num = ft_itoa(++len);
+			tmp = ft_strjoin("SHLVL=", num);
+			free (num);
+		}
+		g_mini.env[i++] = tmp;
 	}
 	g_mini.env[i] = NULL;
 }

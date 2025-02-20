@@ -6,7 +6,7 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 14:26:07 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/02/08 13:10:48 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/13 20:21:42 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ int	main(int argc, char **argv, char **env)
 	if (argc > 1)
 		return (1);
 	(void)argv;
+	g_mini.status = 0;
 	set_env(env);
 	setup_signals();
 	while (1)

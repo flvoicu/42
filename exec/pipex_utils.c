@@ -12,6 +12,19 @@
 
 #include "../minishell.h"
 
+static void	heredoc(t_token *file, t_pipe *pp)
+{
+	close(pp->in[0]);
+	close(pp->in[1]);
+	if (pipe(pp->in) == -1)
+	{
+		perror("Pipe creation failed");
+		ft_exit(0);
+	}
+	write(pp->in[1], file->str, ft_strlen(file->str));
+	dup2(pp->in[0], STDIN_FILENO);
+}
+
 void	manage_in(t_cmd *cmd, t_pipe *pp)
 {
 	int		fd;
@@ -57,27 +70,6 @@ void	close_pipes(t_pipe *pp)
 	close (pp->in[1]);
 	close (pp->out[0]);
 	close (pp->out[1]);
-}
-
-void	heredoc(t_token *file, t_pipe *pp)
-{
-	char	*input;
-
-	while (1)
-	{
-		input = readline("heredoc> ");
-		if (!input)
-			break ;
-		if (ft_strcmp(input, file->str) == 0)
-		{
-			free (input);
-			break ;
-		}
-		write(pp->in[1], input, ft_strlen(input));
-		write(pp->in[1], "\n", 1);
-		free(input);
-	}
-	dup2(pp->in[0], STDIN_FILENO);
 }
 
 void	manage_out(t_cmd *cmd)

@@ -12,9 +12,8 @@
 
 #include "../minishell.h"
 
-static void	manage_cmd(t_cmd *cmd, char **env)
+static void	manage_cmd(t_cmd *cmd, char *path)
 {
-	char		*path;
 	char		**c;
 	t_token		*tmp;
 	int			lend;
@@ -31,28 +30,27 @@ static void	manage_cmd(t_cmd *cmd, char **env)
 		c[lend++] = tmp->str;
 		tmp = tmp->next;
 	}
+	if (!path)
+		path = "/bin/true";
 	c[lend] = NULL;
-	path = check_path(&cmd->cmd, env);
-	if (path)
-		execve(path, c, env);
-	printf("minishell: command not found: %s\n", cmd->cmd);
+	execve(path, c, g_mini.env);
 	exit(127);
 }
 
 static void	manage_files(t_cmd *cmd, t_pipe *pp)
 {
-	if (cmd->next)
-		dup2(pp->out[1], STDOUT_FILENO);
-	if (pp->in[0] && !cmd->in_file)
-		dup2(pp->in[0], STDIN_FILENO);
 	if (cmd->in_file)
 		manage_in(cmd, pp);
 	if (cmd->out_file)
 		manage_out(cmd);
+	if (cmd->next && !cmd->out_file)
+		dup2(pp->out[1], STDOUT_FILENO);
+	if (!cmd->in_file && cmd != g_mini.cmd)
+		dup2(pp->in[0], STDIN_FILENO);
 	close_pipes(pp);
 }
 
-static void	choose_cmd_pipex(t_cmd *cmd, char **env)
+static void	choose_cmd_pipex(t_cmd *cmd, char *path)
 {
 	if (!ft_strcmp(cmd->cmd, "echo"))
 	{
@@ -75,40 +73,41 @@ static void	choose_cmd_pipex(t_cmd *cmd, char **env)
 		exit (0);
 	}
 	else
-		manage_cmd(cmd, env);
+		manage_cmd(cmd, path);
 }
 
-static int	manage_args(t_pipe *pp)
+static void	manage_args(t_pipe *pp, t_cmd *cmd)
 {
 	int		status;
-	int		i;
-	t_cmd	*cmd;
+	char	*path;
 
-	i = 0;
-	cmd = g_mini.cmd;
 	while (cmd)
 	{
-		pp->pid[i] = fork();
-		if (pp->pid[i] == 0)
+		pp->pid = fork();
+		if (pp->pid == 0)
 		{
+			path = check_path(&cmd->cmd, g_mini.env);
+			if (!path)
+				printf("minishell: command not found: %s\n", cmd->cmd);
 			manage_files(cmd, pp);
-			choose_cmd_pipex(cmd, g_mini.env);
+			choose_cmd_pipex(cmd, path);
 		}
 		manage_pipe(pp);
 		cmd = cmd->next;
-		i++;
 	}
-	close(pp->out[0]);
-	close(pp->out[1]);
-	while (--i >= 0)
-		waitpid(pp->pid[i], &status, 0);
-	return (status);
+	close_pipes(pp);
+	g_mini.last_child = pp->pid;
+	while (pp->pid > 0)
+	{
+		pp->pid = waitpid(-1, &status, 0);
+		if (pp->pid == g_mini.last_child)
+			g_mini.status = WEXITSTATUS(status);
+	}
 }
 
 void	pipex(void)
 {
 	t_pipe	pp;
-	int		num;
 
 	if (pipe(pp.out) == -1)
 	{
@@ -120,8 +119,5 @@ void	pipex(void)
 		perror("Pipe creation failed");
 		ft_exit(2);
 	}
-	num = cmd_len(g_mini.cmd) + 1;
-	pp.pid = malloc((num) * sizeof(pid_t));
-	manage_args(&pp);
-	free(pp.pid);
+	manage_args(&pp, g_mini.cmd);
 }

@@ -6,24 +6,11 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/28 13:46:38 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/02/08 13:11:23 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/14 10:52:21 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
-
-int	check_char(char *str, char c)
-{
-	while (*str)
-	{
-		if (*str == c)
-			return (1);
-		str++;
-	}
-	if (c == '\0')
-		return (1);
-	return (0);
-}
 
 void	init_vars(t_parser *vars, char	**input)
 {
@@ -62,6 +49,8 @@ void	check_input_quots(t_parser *vars)
 		else
 			vars->file_type = TRUNCATE;
 	}
+	if (vars->i - vars->start == 1 && check_char("<>", vars->str[vars->i]))
+		vars->start = vars->i;
 }
 
 int	check_str_quots(int	*quot, char c)
@@ -90,6 +79,24 @@ int	check_str_quots(int	*quot, char c)
 	return (i);
 }
 
+void	manage_line(t_parser vars)
+{
+	if (vars.quot[1] == -1)
+	{
+		if (vars.i == 0 && vars.str[vars.i] == '\0')
+			free_cmd(&g_mini.cmd);
+		else
+		{
+			printf("minishell: syntax error near unexpected token `");
+			if (vars.str[vars.i])
+				printf("%c'\n", vars.str[vars.i]);
+			else
+				printf("newline'\n");
+			free_cmd(&g_mini.cmd);
+		}
+	}
+}
+
 void	check_line(t_parser vars)
 {
 	while (vars.str[vars.i] == ' ')
@@ -101,19 +108,14 @@ void	check_line(t_parser vars)
 		check_str_quots(vars.quot, vars.str[vars.i]);
 		if (vars.quot[0] && check_char("<>|", vars.str[vars.i++]))
 		{
+			if (check_char("<>", vars.str[vars.i]) && \
+			vars.str[vars.i] == vars.str[vars.i - 1])
+				vars.i++;
 			while (vars.str[vars.i] == ' ')
 				vars.i++;
 			if (!vars.str[vars.i] || check_char("<>|", vars.str[vars.i]))
 				vars.quot[1] = -1;
 		}
 	}
-	if (vars.quot[1] == -1)
-	{
-		printf("g_minishell: syntax error near unexpected token `");
-		if (vars.str[vars.i])
-			printf("%c'\n", vars.str[vars.i]);
-		else
-			printf("newline'\n");
-		free_cmd(&g_mini.cmd);
-	}
+	manage_line(vars);
 }

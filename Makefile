@@ -6,7 +6,7 @@
 #    By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/04/18 12:43:06 by flvoicu           #+#    #+#              #
-#    Updated: 2025/02/07 13:37:45 by flvoicu          ###   ########.fr        #
+#    Updated: 2025/02/13 18:53:40 by flvoicu          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,6 +17,7 @@ SRC =	./utils/ft_split.c\
 		./utils/cmd_utils.c\
 		./utils/token_utils.c\
 		./utils/utils.c\
+		./utils/ft_itoa_atoi.c\
 \
 		./parse/parser_utils.c\
 		./parse/args_utils.c\
@@ -38,7 +39,7 @@ SRC =	./utils/ft_split.c\
 
 OBJ = $(SRC:.c=.o)
 
-CFLAGS := -Wall -Wextra -Werror  -I/opt/homebrew/opt/readline/include -fsanitize=address -g
+CFLAGS := -Wall -Wextra -Werror  -I/opt/homebrew/opt/readline/include -fsanitize=address -g3
 LDFLAGS := -L/opt/homebrew/opt/readline/lib
 RM = rm -f
 CC := cc

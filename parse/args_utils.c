@@ -3,14 +3,41 @@
 /*                                                        :::      ::::::::   */
 /*   args_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
+/*   By: flvoicu <flvoicu@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/28 13:46:38 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/02/07 12:15:14 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/17 18:01:58 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
+
+void	read_heredoc(char	**target)
+{
+	char	*input;
+	char	*tmp;
+	char	*aux;
+
+	tmp = ft_strdup("");
+	while (1)
+	{
+		input = readline("> ");
+		if (!input)
+			break ;
+		if (ft_strcmp(input, *target) == 0)
+		{
+			free (input);
+			break ;
+		}
+		aux = ft_strjoin(tmp, input);
+		free(tmp);
+		tmp = ft_strjoin(aux, "\n");
+		free(aux);
+		free(input);
+	}
+	free (*target);
+	*target = tmp;
+}
 
 void	insert_var(char **str, int *num, char *var)
 {
@@ -37,7 +64,7 @@ void	insert_var(char **str, int *num, char *var)
 	*str = tmp;
 }
 
-void	clean_quotes(char **str, int cnt)
+static void	clean_quotes(char **str, int cnt)
 {
 	int		i;
 	int		j;
@@ -66,6 +93,22 @@ void	clean_quotes(char **str, int cnt)
 	*str = tmp;
 }
 
+static char	*get_value(t_parser *vars, int *var)
+{
+	char	*value;
+
+	value = 0;
+	if ((*vars->target)[var[1] - 1] == '?' && var[0] == var[1] - 1)
+	{
+		value = ft_itoa(g_mini.status);
+	}
+	else
+		value = ft_getenv(*vars->target + var[0], var[1] - var[0]);
+	if (!value)
+		value = "";
+	return (value);
+}
+
 void	check_vars(t_parser *vars)
 {
 	int		var[2];
@@ -73,11 +116,11 @@ void	check_vars(t_parser *vars)
 	char	*value;
 	int		cnt;
 
-	var[1] = 0;
+	var[1] = -1;
 	quot[0] = 1;
 	quot[1] = 0;
 	cnt = 0;
-	while ((*vars->target)[var[1]])
+	while ((*vars->target)[++var[1]])
 	{
 		cnt += check_str_quots(quot, (*vars->target)[var[1]]);
 		if ((*vars->target)[var[1]] == '$' && quot[1] != S_QUOT)
@@ -87,10 +130,10 @@ void	check_vars(t_parser *vars)
 			!check_char(" $\"\'", (*vars->target)[var[1]]))
 				var[1]++;
 			cnt += check_str_quots(quot, (*vars->target)[var[1]]);
-			value = ft_getenv(*vars->target + var[0], var[1] - var[0]);
+			value = get_value(vars, var);
 			insert_var(vars->target, var, value);
+			var[1] = var[0] + ft_strlen(value) - 2;
 		}
-		var[1]++;
 	}
 	clean_quotes(vars->target, cnt);
 }

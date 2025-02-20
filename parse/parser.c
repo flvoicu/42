@@ -6,7 +6,7 @@
 /*   By: flvoicu <flvoicu@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/28 13:46:38 by aibanez-          #+#    #+#             */
-/*   Updated: 2025/02/08 13:11:29 by flvoicu          ###   ########.fr       */
+/*   Updated: 2025/02/20 16:09:11 by flvoicu          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,18 +19,24 @@ static void	fill_target(int *nums, t_parser *vars)
 	i = 0;
 	*vars->target = malloc(nums[2] + 2);
 	if (!*vars->target)
-		exit (1);
+		ft_exit (2);
 	while (nums[0] <= nums[1])
 		(*vars->target)[i++] = vars->str[nums[0]++];
 	(*vars->target)[i] = '\0';
-	vars->start = vars->i + 1;
 	check_vars(vars);
+	if (vars->file_type == HEREDOC)
+		read_heredoc(vars->target);
+	vars->file_type = 0;
 }
 
 static void	check_target(t_parser *vars)
 {
 	int	nums[3];
 
+	nums[1] = vars->i;
+	while (vars->str[nums[1]++] == ' ')
+		if (vars->str[nums[1]] == '|')
+			return ;
 	nums[0] = vars->start;
 	nums[1] = vars->i - 1;
 	while (vars->str[nums[0]] && check_char("<> ", vars->str[nums[0]]))
@@ -40,17 +46,15 @@ static void	check_target(t_parser *vars)
 	nums[2] = nums[1] - nums[0];
 	if (nums[2] >= 0)
 		fill_target(nums, vars);
-	else
-		vars->start = vars->i;
+	vars->start = vars->i;
 	if (vars->str[vars->i] == '|')
 	{
 		if (!vars->cmd->cmd)
-			exit (1);
+			ft_exit (0);
 		vars->cmd->next = init_cmd();
 		vars->cmd = vars->cmd->next;
 	}
 }
-
 static void	init_target(t_parser *vars)
 {
 	t_token	*tmp;
@@ -71,7 +75,6 @@ static void	init_target(t_parser *vars)
 		}
 		vars->target = &tmp->str;
 		tmp->file_type = vars->file_type;
-		vars->file_type = 0;
 		return ;
 	}
 	vars->target = &vars->cmd->cmd;
@@ -114,13 +117,12 @@ int	parser(char	*input)
 	{
 		while (vars.start == vars.i && vars.str[vars.i] == ' ')
 			vars.i = ++vars.start;
+		check_str_quots(vars.quot, vars.str[vars.i]);
+		if (vars.quot[0] == 1 && check_char("<>| ", vars.str[vars.i]))
+			check_target(&vars);
 		check_input_quots(&vars);
 		if (vars.quot[0] == 1 && vars.start == vars.i)
 			init_target(&vars);
-		check_str_quots(vars.quot, vars.str[vars.i]);
-		if (vars.quot[0] == 1 && (check_char("<>|", vars.str[vars.i]) || \
-		(vars.str[vars.i] == ' ' && !check_char("<>| ", vars.str[vars.i + 1]))))
-			check_target(&vars);
 		vars.i++;
 	}
 	check_target(&vars);
