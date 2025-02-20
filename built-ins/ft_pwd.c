@@ -12,13 +12,16 @@
 
 #include "../minishell.h"
 
-void	ft_pwd(void)
+int	ft_pwd(void)
 {
-	int	i;
+	char *pwd;
 
-	i = 0;
-	while (g_mini.env[i] != NULL && ft_strncmp(g_mini.env[i], "PWD=", 4) != 0)
-		i++;
-	if (g_mini.env[i])
-		printf("%s\n", g_mini.env[i]);
+	pwd = getcwd(NULL, 0);
+	if (pwd)
+	{
+		printf("%s\n", pwd);
+		free (pwd);
+		return (0);
+	}
+	return (1);
 }

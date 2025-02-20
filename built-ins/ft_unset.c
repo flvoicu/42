@@ -38,7 +38,7 @@ void	del_var(int del)
 	g_mini.env = tmp;
 }
 
-void	ft_unset(t_cmd *cmd)
+int	ft_unset(t_cmd *cmd)
 {
 	t_token	*arg;
 	int		i;
@@ -55,4 +55,5 @@ void	ft_unset(t_cmd *cmd)
 			del_var(i);
 		arg = arg->next;
 	}
+	return (0);
 }

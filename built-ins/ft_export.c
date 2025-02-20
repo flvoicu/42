@@ -84,7 +84,7 @@ void	no_args(int size)
 	print_no_args(tmp);
 }
 
-void	ft_export(t_cmd *cmd)
+int	ft_export(t_cmd *cmd)
 {
 	t_token	*arg;
 	int		len;
@@ -110,4 +110,5 @@ void	ft_export(t_cmd *cmd)
 		}
 		arg = arg->next;
 	}
+	return (0);
 }

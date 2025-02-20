@@ -30,11 +30,14 @@ static void	manage_cmd(t_cmd *cmd, char *path)
 		c[lend++] = tmp->str;
 		tmp = tmp->next;
 	}
-	if (!path)
-		path = "/bin/true";
 	c[lend] = NULL;
-	execve(path, c, g_mini.env);
-	exit(127);
+	if (execve(path, c, g_mini.env) == -1)
+	{	
+		write(2,"minishell: command not found: ", 31);
+		write(2, cmd->cmd, ft_strlen(cmd->cmd));
+		write(2, "\n", 1);
+		exit(127);
+	}
 }
 
 static void	manage_files(t_cmd *cmd, t_pipe *pp)
@@ -50,47 +53,31 @@ static void	manage_files(t_cmd *cmd, t_pipe *pp)
 	close_pipes(pp);
 }
 
-static void	choose_cmd_pipex(t_cmd *cmd, char *path)
+static void	choose_cmd_pipex(t_cmd *cmd)
 {
 	if (!ft_strcmp(cmd->cmd, "echo"))
-	{
-		ft_echo(cmd);
-		exit (0);
-	}
+		exit (ft_echo(cmd));
 	else if (!ft_strcmp(cmd->cmd, "pwd"))
-	{
-		ft_pwd();
-		exit (0);
-	}
+		exit (ft_pwd());
 	else if (!ft_strcmp(cmd->cmd, "env"))
-	{
-		ft_env();
-		exit (0);
-	}
+		exit (ft_env(cmd));
 	else if (!ft_strcmp(cmd->cmd, "cd"))
-	{
-		ft_cd(cmd);
-		exit (0);
-	}
+		exit (ft_cd(cmd));
 	else
-		manage_cmd(cmd, path);
+		manage_cmd(cmd, check_path(&cmd->cmd, g_mini.env));
 }
 
 static void	manage_args(t_pipe *pp, t_cmd *cmd)
 {
 	int		status;
-	char	*path;
 
 	while (cmd)
 	{
 		pp->pid = fork();
 		if (pp->pid == 0)
 		{
-			path = check_path(&cmd->cmd, g_mini.env);
-			if (!path)
-				printf("minishell: command not found: %s\n", cmd->cmd);
 			manage_files(cmd, pp);
-			choose_cmd_pipex(cmd, path);
+			choose_cmd_pipex(cmd);
 		}
 		manage_pipe(pp);
 		cmd = cmd->next;

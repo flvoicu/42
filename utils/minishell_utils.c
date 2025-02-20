@@ -57,7 +57,7 @@ char	*ft_getenv(char *var, int len)
 	i = 0;
 	if (!len)
 		len = ft_strlen(var);
-	while (g_mini.env[i] && \
+	while (g_mini.env[i] && (int)ft_strlen(g_mini.env[i]) >= len && \
 	(g_mini.env[i][len] != '=' || \
 	ft_strncmp(g_mini.env[i], var, len) != 0))
 		i++;

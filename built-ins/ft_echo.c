@@ -12,7 +12,7 @@
 
 #include "../minishell.h"
 
-void	ft_echo(t_cmd *cmd)
+int	ft_echo(t_cmd *cmd)
 {
 	char	*end;
 	t_token	*tmp;
@@ -35,4 +35,5 @@ void	ft_echo(t_cmd *cmd)
 		i++;
 	}
 	printf("%s", end);
+	return (0);
 }

@@ -36,11 +36,11 @@ void	choose_cmd(void)
 	if (g_mini.cmd->cmd && !g_mini.cmd->next)
 	{
 		if (!ft_strcmp(g_mini.cmd->cmd, "cd"))
-			ft_cd(g_mini.cmd);
+			g_mini.status = ft_cd(g_mini.cmd);
 		else if (!ft_strcmp(g_mini.cmd->cmd, "export"))
-			ft_export(g_mini.cmd);
+			g_mini.status = ft_export(g_mini.cmd);
 		else if (!ft_strcmp(g_mini.cmd->cmd, "unset"))
-			ft_unset(g_mini.cmd);
+			g_mini.status = ft_unset(g_mini.cmd);
 		else if (!ft_strcmp(g_mini.cmd->cmd, "exit"))
 			ft_exit(1);
 		else

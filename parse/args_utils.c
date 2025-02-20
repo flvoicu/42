@@ -42,6 +42,7 @@ void	read_heredoc(char	**target)
 void	insert_var(char **str, int *num, char *var)
 {
 	int		i;
+	int		v;
 	char	*tmp;
 	char	*s;
 	int		tot;
@@ -51,12 +52,13 @@ void	insert_var(char **str, int *num, char *var)
 	s = *str;
 	tmp = malloc(ft_strlen(s) + ft_strlen(var) - tot + 1);
 	if (!tmp)
-		ft_exit(1);
+		ft_exit(2);
 	while (*s != '$')
 		tmp[i++] = *s++;
 	s += tot + 1;
-	while (*var)
-		tmp[i++] = *var++;
+	v = 0;
+	while (var[v])
+		tmp[i++] = var[v++];
 	while (*s)
 		tmp[i++] = *s++;
 	tmp[i] = '\0';
@@ -97,43 +99,44 @@ static char	*get_value(t_parser *vars, int *var)
 {
 	char	*value;
 
-	value = 0;
-	if ((*vars->target)[var[1] - 1] == '?' && var[0] == var[1] - 1)
+
+	while ((*vars->target)[var[1]] && \
+	!check_char(" $?\"\'", (*vars->target)[var[1]]))
+		var[1]++;
+	if ((*vars->target)[var[1]] == '?' && var[0] == var[1])
 	{
+		var[1]++;
 		value = ft_itoa(g_mini.status);
 	}
 	else
-		value = ft_getenv(*vars->target + var[0], var[1] - var[0]);
+		value = ft_strdup(ft_getenv(*vars->target + var[0], var[1] - var[0]));
 	if (!value)
-		value = "";
+		value = ft_strdup("");
 	return (value);
 }
 
 void	check_vars(t_parser *vars)
 {
-	int		var[2];
+	int		var[3];
 	int		quot[2];
 	char	*value;
-	int		cnt;
 
 	var[1] = -1;
 	quot[0] = 1;
 	quot[1] = 0;
-	cnt = 0;
+	var[2] = 0;
 	while ((*vars->target)[++var[1]])
 	{
-		cnt += check_str_quots(quot, (*vars->target)[var[1]]);
+		var[2] += check_str_quots(quot, (*vars->target)[var[1]]);
 		if ((*vars->target)[var[1]] == '$' && quot[1] != S_QUOT)
 		{
 			var[0] = ++var[1];
-			while ((*vars->target)[var[1]] && \
-			!check_char(" $\"\'", (*vars->target)[var[1]]))
-				var[1]++;
-			cnt += check_str_quots(quot, (*vars->target)[var[1]]);
 			value = get_value(vars, var);
+			var[2] += check_str_quots(quot, (*vars->target)[var[1]]);
 			insert_var(vars->target, var, value);
 			var[1] = var[0] + ft_strlen(value) - 2;
+			free (value);
 		}
 	}
-	clean_quotes(vars->target, cnt);
+	clean_quotes(vars->target, var[2]);
 }

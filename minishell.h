@@ -79,13 +79,13 @@ typedef struct s_minishell
 extern t_minishell	g_mini;
 
 // built-ins
-void	ft_env(void);
-void	ft_pwd(void);
-void	ft_export(t_cmd *cmd);
-void	ft_unset(t_cmd *cmd);
-void	ft_echo(t_cmd *cmd);
-void	ft_cd(t_cmd *cmd);
-void	ft_exit(int flag);
+int		ft_env(t_cmd *cmd);
+int		ft_pwd(void);
+int		ft_export(t_cmd *cmd);
+int		ft_unset(t_cmd *cmd);
+int		ft_echo(t_cmd *cmd);
+int		ft_cd(t_cmd *cmd);
+void		ft_exit(int flag);
 
 // mini_utils
 void	set_var(t_token *arg);
