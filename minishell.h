@@ -85,7 +85,7 @@ int		ft_export(t_cmd *cmd);
 int		ft_unset(t_cmd *cmd);
 int		ft_echo(t_cmd *cmd);
 int		ft_cd(t_cmd *cmd);
-void		ft_exit(int flag);
+void	ft_exit(int flag);
 
 // mini_utils
 void	set_var(t_token *arg);

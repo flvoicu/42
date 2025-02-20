@@ -19,7 +19,7 @@ int	ft_env(t_cmd *cmd)
 	pos = 0;
 	if (cmd->arg)
 	{
-		write(2,"env: '", 7);
+		write(2, "env: '", 7);
 		write(2, cmd->arg->str, ft_strlen(cmd->arg->str));
 		write(2, "': No such file or directory\n", 30);
 		return (127);

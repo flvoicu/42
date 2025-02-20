@@ -55,6 +55,7 @@ static void	check_target(t_parser *vars)
 		vars->cmd = vars->cmd->next;
 	}
 }
+
 static void	init_target(t_parser *vars)
 {
 	t_token	*tmp;

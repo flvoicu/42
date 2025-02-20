@@ -99,7 +99,6 @@ static char	*get_value(t_parser *vars, int *var)
 {
 	char	*value;
 
-
 	while ((*vars->target)[var[1]] && \
 	!check_char(" $?\"\'", (*vars->target)[var[1]]))
 		var[1]++;

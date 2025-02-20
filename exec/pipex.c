@@ -32,8 +32,8 @@ static void	manage_cmd(t_cmd *cmd, char *path)
 	}
 	c[lend] = NULL;
 	if (execve(path, c, g_mini.env) == -1)
-	{	
-		write(2,"minishell: command not found: ", 31);
+	{
+		write(2, "minishell: command not found: ", 31);
 		write(2, cmd->cmd, ft_strlen(cmd->cmd));
 		write(2, "\n", 1);
 		exit(127);
